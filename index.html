@@ -135,6 +135,89 @@
     [hidden] {
       display: none;
     }
+    #hud {
+      pointer-events: none;
+    }
+    #pause {
+      pointer-events: auto;
+    }
+    #track,
+    #bar {
+      margin: 0 5%;
+      font: 900 12px monospace;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 3px black;
+    }
+    #bar {
+      margin-top: 6px;
+      height: 6px;
+      background: #151d2d;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    #fill {
+      height: 100%;
+    }
+    #stats {
+      font-size: clamp(11px, 3.4vw, 15px);
+      padding: 13px 14px;
+      background: #06152aec;
+    }
+    #armory {
+      background: #09172ded;
+      border: 1px solid #88bcde55;
+      padding: 9px;
+      border-radius: 14px;
+      width: min(92%, 400px);
+      margin: 0 auto 12px;
+    }
+    #wallet {
+      color: #ffd079;
+      letter-spacing: 0.12em;
+      font: bold 12px monospace;
+    }
+    #shop {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    #shop button {
+      flex: 1;
+      padding: 6px 0;
+      background: #224768;
+      font: bold 13px/1.4 Arial;
+      box-shadow: none;
+      border: 1px solid #6fbbff77;
+    }
+    #shop b {
+      color: #ffd579;
+    }
+    #shop button:disabled {
+      background: #1c2c40;
+      color: #afc2d5;
+      border-color: #3b4f63;
+    }
+    #action {
+      bottom: max(3%, env(safe-area-inset-bottom));
+    }
+    #go {
+      width: min(92%, 400px);
+      padding: 14px;
+    }
+    #sub {
+      margin: 8px 0;
+    }
+    @media (max-height: 680px) {
+      #armory {
+        padding: 4px;
+      }
+      #sub {
+        font-size: 11px;
+      }
+      #shop button {
+        padding: 2px 0;
+      }
+    }
   </style>
   <main>
     <div id="red"></div>
@@ -143,6 +226,8 @@
         <div id="score"></div>
         <button id="pause" aria-label="Pause">Ⅱ</button>
       </aside>
+      <div id="track"></div>
+      <div id="bar"><div id="fill"></div></div>
       <div id="stats"></div>
       <div id="hint"></div>
     </div>
@@ -151,13 +236,18 @@
       <h1 id="title"></h1>
       <div id="action">
         <p id="sub"></p>
+        <div id="armory">
+          <div id="wallet"></div>
+          <div id="shop"></div>
+        </div>
         <button id="go"></button>
       </div>
     </section>
   </main>
-  <script src="game.js"></script>
+  <script src="game.js?v=3.0"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);
 </script>
 </html>
+
 
